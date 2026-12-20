@@ -1,0 +1,18 @@
+// Tile improvements. yield = [food, production, commerce].
+// "on" = terrain where it can be built without a matching resource. "clears" = forest/jungle is removed.
+[
+  {"id":"gathering_camp","name":"Gathering Camp","tech":"plant_lore","turns":4,"yield":[1,0,0],"on":["forest","jungle","oasis"],"icon":"⛺"},
+  {"id":"hunting_camp","name":"Hunting Camp","tech":"hide_working","turns":4,"yield":[0,1,0],"on":[],"icon":"🏕"},
+  {"id":"stone_pit","name":"Stone Pit","tech":"stone_knapping","turns":4,"yield":[0,1,0],"on":["grassland/hills","plains/hills","desert/hills","tundra/hills"],"icon":"⛏"},
+  {"id":"lumber_camp","name":"Lumber Camp","tech":"woodworking","turns":5,"yield":[0,1,0],"on":["forest"],"icon":"🪵","techYields":{"copper_smelting":[0,1,0]}},
+  {"id":"fishing_grounds","name":"Fishing Grounds","tech":"fishing","turns":1,"yield":[1,0,0],"on":[],"sea":true,"icon":"🎣"},
+  {"id":"farm","name":"Farm","tech":"agriculture","turns":6,"yield":[1,0,0],"on":["grassland/flat","plains/flat","desert/floodplain","grassland/floodplain"],"clears":true,"icon":"🌾","techYields":{"irrigation":[1,0,0]}},
+  {"id":"pasture","name":"Pasture","tech":"animal_husbandry","turns":5,"yield":[1,1,0],"on":[],"clears":true,"icon":"🐄"},
+  {"id":"mine","name":"Mine","tech":"mining","turns":7,"yield":[0,2,0],"on":["grassland/hills","plains/hills","desert/hills","tundra/hills","snow/hills"],"clears":true,"icon":"⛏","techYields":{"iron_working":[0,1,0]}},
+  {"id":"quarry","name":"Quarry","tech":"masonry","turns":7,"yield":[0,2,0],"on":[],"clears":true,"icon":"🪨"},
+  {"id":"plantation","name":"Plantation","tech":"irrigation","turns":6,"yield":[0,0,1],"on":[],"clears":true,"icon":"🌺"},
+  {"id":"orchard","name":"Orchard & Vineyard","tech":"horticulture","turns":6,"yield":[1,0,1],"on":[],"clears":true,"icon":"🍇"},
+  {"id":"hamlet","name":"Hamlet","tech":"pottery","turns":5,"yield":[0,0,1],"on":["grassland/flat","plains/flat","grassland/hills","plains/hills","desert/floodplain"],"clears":true,"icon":"🛖","growsTo":"village","growTurns":20},
+  {"id":"village","name":"Village","yield":[0,0,2],"on":[],"icon":"🏘","growsTo":"township","growTurns":35,"turns":0},
+  {"id":"township","name":"Township","yield":[0,1,3],"on":[],"icon":"🏠","turns":0}
+]

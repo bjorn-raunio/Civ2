@@ -1,0 +1,100 @@
+{
+  // Civics: one active per category. Entries without a tech are the starting default.
+  "civics": [
+    {"id":"band_society","category":"Government","name":"Band Society","desc":"Everyone knows everyone.","effects":{}},
+    {"id":"chiefdom_civic","category":"Government","name":"Chieftain","tech":"chiefdom","upkeep":1,"effects":{"MilitaryPct":10,"CityLimit":1,"FreeUnits":2}},
+    {"id":"council_civic","category":"Government","name":"Tribal Council","tech":"chiefdom","upkeep":1,"effects":{"Happiness":1,"SciencePct":5}},
+    {"id":"theocracy_civic","category":"Government","name":"God-King","tech":"kingship","upkeep":2,"effects":{"ProductionPct":10,"CulturePct":25,"CityLimit":1}},
+    {"id":"monarchy_civic","category":"Government","name":"Hereditary Rule","tech":"kingship","upkeep":2,"effects":{"Happiness":2,"MilitaryPct":15,"FreeUnits":4}},
+    {"id":"bureaucracy_civic","category":"Government","name":"Palace Bureaucracy","tech":"administration","upkeep":3,"effects":{"SciencePct":10,"GoldPct":15,"UpkeepPct":-20,"CityLimit":2}},
+
+    {"id":"custom_law","category":"Law","name":"Custom","desc":"As it was always done.","effects":{}},
+    {"id":"blood_feud","category":"Law","name":"Blood Feud","tech":"tribal_warfare","upkeep":0,"effects":{"UnitXp":2,"Happiness":-1}},
+    {"id":"taboo","category":"Law","name":"Taboo","tech":"shamanism","upkeep":1,"effects":{"Happiness":1,"CulturePct":10}},
+    {"id":"royal_decree","category":"Law","name":"Royal Decree","tech":"kingship","upkeep":2,"effects":{"WonderPct":20,"MilitaryPct":10}},
+    {"id":"written_law","category":"Law","name":"Written Law","tech":"code_of_laws","upkeep":2,"effects":{"Happiness":1,"UpkeepPct":-25,"CommercePct":5}},
+
+    {"id":"sharing","category":"Economy","name":"Sharing","desc":"The kill belongs to all.","effects":{}},
+    {"id":"gift_economy","category":"Economy","name":"Gift Economy","tech":"barter","upkeep":0,"effects":{"CulturePct":15,"Happiness":1}},
+    {"id":"barter_civic","category":"Economy","name":"Barter Economy","tech":"barter","upkeep":1,"effects":{"CommercePct":10}},
+    {"id":"redistribution","category":"Economy","name":"Temple Redistribution","tech":"priesthood","upkeep":2,"effects":{"FoodPct":10,"Health":1}},
+    {"id":"palace_economy","category":"Economy","name":"Palace Economy","tech":"taxation","upkeep":2,"effects":{"GoldPct":25,"ProductionPct":5}},
+    {"id":"caravan_trade","category":"Economy","name":"Merchant Caravans","tech":"arithmetic","upkeep":2,"effects":{"CommercePct":15}},
+
+    {"id":"kin_labour","category":"Labour","name":"Kin Labour","desc":"Family helps family.","effects":{}},
+    {"id":"hunter_gatherers","category":"Labour","name":"Hunter-Gatherers","tech":"chiefdom","upkeep":0,"effects":{"HuntPct":50,"ForestProduction":1}},
+    {"id":"corvee","category":"Labour","name":"Corvée","tech":"kingship","upkeep":1,"effects":{"WorkerPct":50,"WonderPct":15}},
+    {"id":"slavery_civic","category":"Labour","name":"Slavery","tech":"slavery","upkeep":1,"effects":{"ProductionPct":10,"Happiness":-1},"allowPopRush":true,"desc":"Sacrifice citizens to finish production."},
+    {"id":"caste_civic","category":"Labour","name":"Caste System","tech":"caste_system","upkeep":2,"effects":{"GreatPeoplePct":50,"ProductionPct":5,"CulturePct":10}},
+
+    {"id":"folk_belief","category":"Belief","name":"Folk Belief","desc":"Each family keeps its own spirits.","effects":{}},
+    {"id":"spirit_guides","category":"Belief","name":"Spirit Guides","tech":"shamanism","upkeep":1,"effects":{"Health":1,"Science":1}},
+    {"id":"ancestor_civic","category":"Belief","name":"Ancestral Rites","tech":"ancestor_worship","upkeep":1,"effects":{"Culture":2,"Happiness":1}},
+    {"id":"state_cult","category":"Belief","name":"State Cult","tech":"priesthood","upkeep":2,"stateReligion":true,"effects":{},"desc":"State religion gives twice its happiness and +10% production in cities that follow it."},
+    {"id":"divine_mandate","category":"Belief","name":"Divine Mandate","tech":"polytheism","upkeep":2,"effects":{"WonderPct":25,"CulturePct":20}}
+  ],
+  "religions": [
+    {"id":"shamanism_r","name":"Shamanism","tech":"shamanism","icon":"🪶","color":"#4F8F6B"},
+    {"id":"ancestor_r","name":"Ancestor Cult","tech":"ancestor_worship","icon":"🗿","color":"#8B7A5E"},
+    {"id":"mesopotamism","name":"Anunnaki Cult","tech":"priesthood","icon":"🌙","color":"#3C5FA8"},
+    {"id":"kemetism","name":"Kemetism","tech":"polytheism","icon":"☥","color":"#D2A22C"},
+    {"id":"vedism","name":"Vedism","tech":"epic_poetry","icon":"🕉","color":"#D2691E"},
+    {"id":"zoroastrianism","name":"Mazdaism","tech":"code_of_laws","icon":"🔥","color":"#C23B22"},
+    {"id":"yahwism","name":"Yahwism","tech":"monotheism","icon":"✡","color":"#5A7FBF"}
+  ],
+  "traits": [
+    {"id":"expansive","name":"Expansive","effects":{"Health":1,"CityLimit":1}},
+    {"id":"spiritual","name":"Spiritual","effects":{"Happiness":1,"CulturePct":10}},
+    {"id":"industrious","name":"Industrious","effects":{"WonderPct":25,"ProductionPct":5}},
+    {"id":"aggressive","name":"Aggressive","effects":{"UnitXp":2,"MilitaryPct":10}},
+    {"id":"creative","name":"Creative","effects":{"Culture":2}},
+    {"id":"philosophical","name":"Philosophical","effects":{"GreatPeoplePct":50,"SciencePct":5}},
+    {"id":"financial","name":"Financial","effects":{"CommercePct":10}},
+    {"id":"nomadic","name":"Nomadic","effects":{"HuntPct":50,"HunterXp":2}},
+    {"id":"agrarian","name":"Agrarian","effects":{"FoodPct":8}},
+    {"id":"seafaring_t","name":"Seafaring","effects":{"SeaFood":1,"NavalXp":2}}
+  ],
+  "civs": [
+    {"id":"egypt","name":"Egyptians","leader":"Narmer","color":"#E3C22F","traits":["spiritual","industrious"],"cities":["Nekhen","Thinis","Memphis","Abydos","Naqada","Waset","Iunu","Per-Wadjet","Swenett","Zawty","Khent-min","Gebtu"]},
+    {"id":"sumer","name":"Sumerians","leader":"Enmerkar","color":"#3E78C9","traits":["philosophical","agrarian"],"cities":["Uruk","Eridu","Ur","Lagash","Nippur","Kish","Shuruppak","Larsa","Umma","Adab","Sippar","Girsu"]},
+    {"id":"harappa","name":"Harappans","leader":"The Priest-King","color":"#D97B29","traits":["expansive","financial"],"cities":["Harappa","Mohenjo-daro","Dholavira","Lothal","Kalibangan","Rakhigarhi","Ganeriwala","Mehrgarh","Chanhudaro","Surkotada"]},
+    {"id":"shang","name":"Shang","leader":"Tang","color":"#C0392B","traits":["aggressive","industrious"],"cities":["Yin","Bo","Zhengzhou","Erlitou","Panlongcheng","Ao","Xing","Anyang","Yanshi","Taixi"]},
+    {"id":"minoa","name":"Minoans","leader":"Minos","color":"#16A085","traits":["seafaring_t","creative"],"cities":["Knossos","Phaistos","Malia","Zakros","Akrotiri","Gournia","Kydonia","Palaikastro","Amnisos","Archanes"]},
+    {"id":"hatti","name":"Hittites","leader":"Anitta","color":"#8E5A2B","traits":["aggressive","expansive"],"cities":["Hattusa","Nesa","Alaca","Sapinuwa","Zalpa","Purushanda","Tarsa","Karkemish","Samuha","Ankuwa"]},
+    {"id":"nubia","name":"Nubians","leader":"Alara","color":"#5B2C6F","traits":["nomadic","aggressive"],"cities":["Kerma","Napata","Qustul","Meroe","Buhen","Sai","Kawa","Tabo","Soleb","Faras"]},
+    {"id":"norte_chico","name":"Norte Chico","leader":"Lady of Four Brooches","color":"#E67E9A","traits":["creative","agrarian"],"cities":["Caral","Aspero","Huaricanga","Porvenir","Upaca","Caballete","Bandurria","Vichama","Miraya","Lurihuasi"]},
+    {"id":"olmec","name":"Olmecs","leader":"Po Ngbe","color":"#2E8B57","traits":["spiritual","creative"],"cities":["San Lorenzo","La Venta","Tres Zapotes","El Manati","Laguna","Las Limas","Tenochtitlan Viejo","El Azuzul","Potrero","Chalcatzingo"]},
+    {"id":"steppe","name":"Yamnaya","leader":"Dyeus","color":"#34A0B8","traits":["nomadic","expansive"],"cities":["Mikhaylovka","Khvalynsk","Sredny Stog","Dereivka","Samara","Maikop","Repin","Sintashta","Arkaim","Botai"]},
+    {"id":"elam","name":"Elamites","leader":"Humban","color":"#A5B34A","traits":["financial","philosophical"],"cities":["Susa","Anshan","Awan","Shimashki","Dur-Untash","Haft Tepe","Madaktu","Hidalu","Tepe Sialk","Liyan"]},
+    {"id":"britons","name":"Beaker Folk","leader":"The Archer of Amesbury","color":"#7F8C8D","traits":["industrious","nomadic"],"cities":["Durrington","Avebury","Skara Brae","Brodgar","Amesbury","Newgrange","Grimes","Must Farm","Orkney","Silbury"]}
+  ],
+  "promotions": [
+    {"id":"combat1","name":"Combat I","strength":10},
+    {"id":"combat2","name":"Combat II","strength":10,"requires":["combat1"]},
+    {"id":"combat3","name":"Combat III","strength":10,"requires":["combat2"]},
+    {"id":"combat4","name":"Combat IV","strength":15,"requires":["combat3"]},
+    {"id":"beast1","name":"Beast Slayer I","vs":{"Animal":25}},
+    {"id":"beast2","name":"Beast Slayer II","vs":{"Animal":35},"requires":["beast1"]},
+    {"id":"woods1","name":"Woodsman I","terrain":{"forest":25,"jungle":25}},
+    {"id":"woods2","name":"Woodsman II","terrain":{"forest":25,"jungle":25},"fastTerrain":["forest","jungle"],"requires":["woods1"]},
+    {"id":"hills1","name":"Guerrilla I","terrain":{"hills":25}},
+    {"id":"hills2","name":"Guerrilla II","terrain":{"hills":25},"fastTerrain":["hills"],"requires":["hills1"]},
+    {"id":"shock","name":"Shock","vs":{"Melee":25},"requires":["combat1"]},
+    {"id":"cover","name":"Cover","vs":{"Ranged":25},"requires":["combat1"]},
+    {"id":"formation","name":"Formation","vs":{"Mounted":25},"requires":["combat1"]},
+    {"id":"raider1","name":"City Raider I","cityAttack":20,"classes":["Melee","Siege"]},
+    {"id":"raider2","name":"City Raider II","cityAttack":25,"requires":["raider1"],"classes":["Melee","Siege"]},
+    {"id":"garrison1","name":"City Garrison I","cityDefense":20,"classes":["Melee","Ranged"]},
+    {"id":"garrison2","name":"City Garrison II","cityDefense":25,"requires":["garrison1"],"classes":["Melee","Ranged"]},
+    {"id":"medic","name":"Medic","heal":10},
+    {"id":"mobility","name":"Mobility","moves":1,"requires":["combat2"]},
+    {"id":"sentry","name":"Sentry","sight":1,"classes":["Recon","Mounted","Naval"]}
+  ],
+  "specialists": [
+    {"id":"sage","name":"Sage","great":"sage","icon":"🦉","effects":{"Science":3}},
+    {"id":"artisan","name":"Artisan","great":"artisan","icon":"🔨","effects":{"Production":2,"Commerce":1}},
+    {"id":"priest","name":"Priest","great":"prophet","icon":"🌟","effects":{"Production":1,"Culture":2}},
+    {"id":"merchant","name":"Merchant","great":"merchant","icon":"💰","effects":{"Gold":3}},
+    {"id":"bard","name":"Bard","great":"bard","icon":"🎭","effects":{"Culture":3,"Science":1}}
+  ]
+}

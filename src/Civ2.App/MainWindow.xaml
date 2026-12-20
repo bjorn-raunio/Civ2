@@ -1,0 +1,7 @@
+﻿<Window x:Class="Civ2.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dawn of Ages" Width="1440" Height="880" MinWidth="1100" MinHeight="700"
+        WindowState="Maximized" Background="#14100B" FontFamily="Segoe UI" UseLayoutRounding="True">
+    <Grid x:Name="Root"/>
+</Window>

@@ -1,0 +1,75 @@
+// Units. Moves are in tiles; strength follows Civ IV style. Animals have "habitat" and are never buildable.
+[
+  // ───────────── CIVILIANS ─────────────
+  {"id":"band","name":"Tribal Band","class":"Civilian","cost":55,"strength":0,"moves":2,"abilities":["Found"],"popCost":1,"upgrade":"settler","icon":"⛺"},
+  {"id":"settler","name":"Settlers","class":"Civilian","tech":"agriculture","cost":100,"strength":0,"moves":2,"abilities":["Found"],"popCost":1,"icon":"⛺"},
+  {"id":"gatherer","name":"Gatherers","class":"Civilian","cost":24,"strength":0,"moves":2,"abilities":["Work"],"upgrade":"worker","icon":"🧺"},
+  {"id":"worker","name":"Workers","class":"Civilian","tech":"agriculture","cost":55,"strength":0,"moves":2,"abilities":["Work"],"workRate":1.5,"icon":"⛏"},
+  {"id":"fishing_raft","name":"Fishing Raft","class":"Naval","tech":"fishing","cost":24,"strength":0,"moves":2,"abilities":["SeaWork"],"domain":"Sea","icon":"🎣"},
+  {"id":"shaman","name":"Shaman","class":"Civilian","tech":"shamanism","cost":50,"strength":0,"moves":2,"abilities":["Spread"],"needsReligion":true,"upgrade":"missionary","icon":"🪶"},
+  {"id":"missionary","name":"Missionary Priests","class":"Civilian","tech":"priesthood","cost":75,"strength":0,"moves":2,"abilities":["Spread"],"needsReligion":true,"icon":"🕯"},
+  {"id":"caravan","name":"Caravan","class":"Civilian","tech":"trade","cost":100,"strength":0,"moves":2,"abilities":["Caravan"],"any":["wheels","camel","horse"],"icon":"🐫"},
+
+  // ───────────── PREHISTORIC MILITARY ─────────────
+  {"id":"wanderer","name":"Wanderer","class":"Recon","cost":12,"strength":1,"moves":2,"abilities":["Explore"],"sight":2,"upgrade":"tracker","icon":"👣","vs":{"Animal":50}},
+  {"id":"clubman","name":"Clubman","class":"Melee","cost":14,"strength":2,"moves":1,"upgrade":"tribal_warrior","icon":"🏏","vs":{"Animal":25}},
+  {"id":"hunter","name":"Hunters","class":"Recon","tech":"persistence_hunting","cost":18,"strength":3,"moves":2,"abilities":["Explore"],"upgrade":"tracker","icon":"🦌","vs":{"Animal":35},"terrain":{"forest":20}},
+  {"id":"stone_spearman","name":"Stone Spearman","class":"Melee","tech":"spear_making","cost":22,"strength":4,"moves":1,"any":["stone_tools","bone_tools","flint","obsidian"],"upgrade":"bronze_spearman","icon":"🔱","vs":{"Animal":25,"Mounted":50}},
+  {"id":"tracker","name":"Trackers","class":"Recon","tech":"tracking","cost":35,"strength":4,"moves":2,"abilities":["Explore"],"sight":2,"icon":"🐾","vs":{"Animal":50},"terrain":{"forest":25,"jungle":25,"hills":15},"withdraw":15},
+  {"id":"atlatlist","name":"Atlatl Thrower","class":"Ranged","tech":"atlatl","cost":30,"strength":4,"moves":1,"firstStrikes":1,"upgrade":"archer","icon":"🏹","vs":{"Animal":25}},
+  {"id":"tribal_warrior","name":"Tribal Warrior","class":"Melee","tech":"tribal_warfare","cost":40,"strength":5,"moves":1,"any":["stone_tools","bone_tools","hardwood"],"upgrade":"axeman","icon":"🪓","cityAttack":10},
+  {"id":"war_dogs","name":"War Dogs","class":"Recon","tech":"dog_domestication","cost":30,"strength":4,"moves":2,"icon":"🐕","vs":{"Animal":40,"Recon":50},"withdraw":10},
+  {"id":"archer","name":"Archer","class":"Ranged","tech":"archery","cost":40,"strength":4,"moves":1,"all":["bows"],"firstStrikes":2,"cityDefense":50,"terrain":{"hills":25},"upgrade":"composite_bowman","icon":"🏹"},
+  {"id":"raft","name":"Raft","class":"Naval","tech":"rafting","cost":35,"strength":1,"moves":2,"domain":"Sea","cargo":1,"upgrade":"galley","icon":"🛶"},
+
+  // ───────────── ANCIENT MILITARY ─────────────
+  {"id":"slinger","name":"Slinger","class":"Ranged","tech":"sling_warfare","cost":55,"strength":5,"moves":1,"firstStrikes":1,"cityDefense":25,"vs":{"Melee":10},"upgrade":"composite_bowman","icon":"🪨"},
+  {"id":"militia","name":"City Militia","class":"Melee","tech":"fortification","cost":70,"strength":5,"moves":1,"cityDefense":60,"icon":"🛡"},
+  {"id":"axeman","name":"Axeman","class":"Melee","tech":"copper_smelting","cost":90,"strength":7,"moves":1,"any":["copper_goods","bronze"],"vs":{"Melee":40},"upgrade":"iron_swordsman","icon":"🪓"},
+  {"id":"bronze_spearman","name":"Bronze Spearman","class":"Melee","tech":"copper_smelting","cost":85,"strength":7,"moves":1,"any":["copper_goods","bronze"],"vs":{"Mounted":100},"cityDefense":20,"icon":"🔱"},
+  {"id":"khopesh","name":"Khopesh Swordsman","class":"Melee","tech":"bronze_working","cost":110,"strength":8,"moves":1,"all":["bronze"],"cityAttack":25,"upgrade":"iron_swordsman","icon":"🗡"},
+  {"id":"horseman","name":"Horse Raiders","class":"Mounted","tech":"horse_riding","cost":100,"strength":6,"moves":2,"all":["horse"],"withdraw":25,"vs":{"Ranged":30},"icon":"🏇"},
+  {"id":"camel_rider","name":"Camel Riders","class":"Mounted","tech":"horse_riding","cost":90,"strength":6,"moves":2,"all":["camel"],"withdraw":20,"vs":{"Mounted":25},"terrain":{"desert":30},"icon":"🐪"},
+  {"id":"war_chariot","name":"War Chariot","class":"Mounted","tech":"chariotry","cost":120,"strength":8,"moves":2,"all":["horse","wheels"],"withdraw":15,"firstStrikes":1,"vs":{"Melee":25},"icon":"🐎"},
+  {"id":"war_elephant","name":"War Elephant","class":"Mounted","tech":"standing_army","cost":140,"strength":10,"moves":1,"all":["elephant"],"vs":{"Mounted":50},"icon":"🐘"},
+  {"id":"composite_bowman","name":"Composite Bowman","class":"Ranged","tech":"composite_bow","cost":105,"strength":7,"moves":1,"any":["bows","leather"],"firstStrikes":2,"cityDefense":50,"terrain":{"hills":25},"icon":"🏹"},
+  {"id":"battering_ram","name":"Battering Ram","class":"Siege","tech":"siegecraft","cost":110,"strength":4,"moves":1,"any":["hardwood","timber"],"cityAttack":50,"breach":50,"icon":"🐏"},
+  {"id":"iron_swordsman","name":"Iron Swordsman","class":"Melee","tech":"iron_working","cost":140,"strength":10,"moves":1,"all":["iron_goods"],"cityAttack":15,"icon":"⚔"},
+  {"id":"galley","name":"Galley","class":"Naval","tech":"shipbuilding","cost":120,"strength":4,"moves":3,"domain":"Sea","any":["timber","hardwood"],"cargo":3,"icon":"⛵"},
+  {"id":"war_galley","name":"War Galley","class":"Naval","tech":"seafaring","cost":150,"strength":7,"moves":4,"domain":"Sea","all":["bronze"],"any":["timber","hardwood"],"cargo":1,"icon":"🚣"},
+
+  // ───────────── GREAT PEOPLE ─────────────
+  {"id":"great_sage","name":"Great Sage","class":"Civilian","cost":0,"strength":0,"moves":2,"abilities":["Great"],"special":true,"great":"sage","icon":"🦉"},
+  {"id":"great_artisan","name":"Great Artisan","class":"Civilian","cost":0,"strength":0,"moves":2,"abilities":["Great"],"special":true,"great":"artisan","icon":"🔨"},
+  {"id":"great_prophet","name":"Great Prophet","class":"Civilian","cost":0,"strength":0,"moves":2,"abilities":["Great"],"special":true,"great":"prophet","icon":"🌟"},
+  {"id":"great_merchant","name":"Great Merchant","class":"Civilian","cost":0,"strength":0,"moves":2,"abilities":["Great"],"special":true,"great":"merchant","icon":"💰"},
+  {"id":"great_bard","name":"Great Bard","class":"Civilian","cost":0,"strength":0,"moves":2,"abilities":["Great"],"special":true,"great":"bard","icon":"🎭"},
+  {"id":"captive_animal","name":"Captive Animal","class":"Civilian","cost":0,"strength":0,"moves":2,"abilities":["Herd"],"special":true,"icon":"🐾"},
+
+  // ───────────── WILD ANIMALS ─────────────
+  {"id":"a_wolf","name":"Wolf Pack","class":"Animal","strength":2,"moves":2,"habitat":["forest","tundra","grassland","plains"],"aggression":0.6,"hunt":[6,2,0],"weight":8,"icon":"🐺"},
+  {"id":"a_bear","name":"Cave Bear","class":"Animal","strength":4,"moves":1,"habitat":["forest","tundra","grassland/hills"],"aggression":0.45,"hunt":[14,5,0],"weight":5,"icon":"🐻"},
+  {"id":"a_lion","name":"Cave Lion","class":"Animal","strength":3,"moves":2,"habitat":["plains","desert","grassland"],"aggression":0.55,"hunt":[8,3,0],"weight":6,"icon":"🦁"},
+  {"id":"a_sabertooth","name":"Sabre-toothed Cat","class":"Animal","strength":5,"moves":2,"habitat":["plains","forest","jungle"],"aggression":0.5,"hunt":[10,6,0],"weight":2,"icon":"🐯"},
+  {"id":"a_leopard","name":"Leopard","class":"Animal","strength":3,"moves":2,"habitat":["jungle"],"aggression":0.55,"hunt":[7,3,0],"weight":6,"icon":"🐆"},
+  {"id":"a_hyena","name":"Hyena Clan","class":"Animal","strength":2,"moves":2,"habitat":["plains","desert"],"aggression":0.6,"hunt":[5,2,0],"weight":5,"icon":"🐕"},
+  {"id":"a_croc","name":"Crocodile","class":"Animal","strength":4,"moves":1,"habitat":["marsh","floodplain","river/jungle"],"aggression":0.5,"hunt":[8,4,0],"weight":6,"icon":"🐊"},
+  {"id":"a_deer","name":"Deer Herd","class":"Animal","strength":1,"moves":2,"habitat":["forest","tundra"],"aggression":0,"hunt":[14,3,0],"weight":9,"tames":"deer","icon":"🦌"},
+  {"id":"a_bison","name":"Steppe Bison","class":"Animal","strength":3,"moves":1,"habitat":["plains/flat"],"aggression":0.05,"hunt":[22,5,0],"weight":6,"tames":"bison","icon":"🦬"},
+  {"id":"a_aurochs","name":"Aurochs","class":"Animal","strength":3,"moves":1,"habitat":["grassland/flat","plains/flat"],"aggression":0.1,"hunt":[20,5,0],"weight":6,"tames":"cattle","icon":"🐂"},
+  {"id":"a_mouflon","name":"Mouflon","class":"Animal","strength":1,"moves":1,"habitat":["grassland/hills","plains/hills"],"aggression":0,"hunt":[12,2,0],"weight":6,"tames":"sheep","icon":"🐏"},
+  {"id":"a_ibex","name":"Ibex","class":"Animal","strength":1,"moves":2,"habitat":["plains/hills","desert/hills","tundra/hills"],"aggression":0,"hunt":[11,2,0],"weight":5,"tames":"goat","icon":"🐐"},
+  {"id":"a_boar","name":"Wild Boar","class":"Animal","strength":2,"moves":1,"habitat":["forest","marsh"],"aggression":0.2,"hunt":[14,2,0],"weight":7,"tames":"pig","icon":"🐗"},
+  {"id":"a_horse","name":"Wild Horses","class":"Animal","strength":2,"moves":2,"habitat":["plains/flat","grassland/flat"],"aggression":0,"hunt":[15,3,0],"weight":5,"tames":"horse","icon":"🐎"},
+  {"id":"a_camel","name":"Wild Camels","class":"Animal","strength":2,"moves":2,"habitat":["desert"],"aggression":0,"hunt":[14,3,0],"weight":6,"tames":"camel","icon":"🐫"},
+  {"id":"a_fowl","name":"Jungle Fowl","class":"Animal","strength":1,"moves":1,"habitat":["jungle","marsh"],"aggression":0,"hunt":[7,0,0],"weight":5,"tames":"fowl","icon":"🐓"},
+  {"id":"a_elephant","name":"Elephant Herd","class":"Animal","strength":6,"moves":1,"habitat":["jungle","grassland"],"aggression":0.1,"hunt":[35,12,0],"weight":2,"tames":"elephant","icon":"🐘"},
+  {"id":"a_mammoth","name":"Woolly Mammoth","class":"Animal","strength":6,"moves":1,"habitat":["tundra","snow"],"aggression":0.1,"hunt":[45,15,0],"weight":6,"icon":"🦣"},
+  {"id":"a_rhino","name":"Woolly Rhinoceros","class":"Animal","strength":6,"moves":1,"habitat":["tundra","plains"],"aggression":0.25,"hunt":[30,10,0],"weight":2,"icon":"🦏"},
+  {"id":"a_sloth","name":"Giant Sloth","class":"Animal","strength":4,"moves":1,"habitat":["jungle","forest"],"aggression":0.02,"hunt":[30,6,0],"weight":2,"icon":"🦥"},
+
+  // ───────────── RAIDERS (barbarian humans) ─────────────
+  {"id":"r_neanderthal","name":"Neanderthal Band","class":"Melee","strength":3,"moves":1,"cost":0,"raider":1,"icon":"🧌","vs":{"Animal":100}},
+  {"id":"r_raider","name":"Raiding Party","class":"Melee","strength":5,"moves":1,"cost":0,"raider":2,"icon":"🏴","vs":{"Animal":100}},
+  {"id":"r_horde","name":"Highland Warband","class":"Melee","strength":7,"moves":1,"cost":0,"raider":3,"icon":"🏴","vs":{"Animal":100}}
+]
